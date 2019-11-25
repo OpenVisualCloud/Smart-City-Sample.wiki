@@ -104,5 +104,5 @@ The ```cmake``` option ```NANALYTICS=1``` runs a single analytics instance on th
 make start_docker_swarm
 ```
  
-- Go back to Windows. Launch your Windows browser and points ```https://linux-vm-ip-address```. See the [Setting up Linux](#Setting%20up$20Linux) section for how to retrieve the Linux VM IP address. You should see the sample UI. If you see a browser warning about self-signed certificate, please accept it.
+- Go back to Windows. Launch your Windows browser and points ```https://linux-vm-ip-address```. See the [Setting up Linux](#setting-up-linux) section for how to retrieve the Linux VM IP address. You should see the sample UI. If you see a browser warning about self-signed certificate, please accept it.
 
