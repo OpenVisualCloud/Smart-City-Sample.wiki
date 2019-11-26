@@ -48,7 +48,7 @@ sudo sed -i '2s/^/session required pam_env.so readenv=1 envfile=\/etc\/environme
 hostname -I
 ```
 
-There might be multiple IP addresses at the output (something like 172.17.240.119.) Usually the first one is the external IP address.
+There might be multiple IP addresses at the output. Usually the first one is the external IP address (something like 172.17.240.119.)
 
 ### Installing Docker Engine
 
