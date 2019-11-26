@@ -1,4 +1,4 @@
-The tutorial works through the steps to run the Open Visual Cloud Smart-City sample under a Linux* VM on your laptop. The Microsoft Windows 10 Hyper-V is used to launch a Linux VM. Most of the steps apply to other Open Visual Cloud samples as well. The tutorial is tested with Microsoft Windows 10 v1809 build 17763.   
+The tutorial works through the steps to run the Smart-City sample under a Linux* VM on your Windows laptop. Hyper-V is used to create and launch the Linux VM. Most of the steps apply to other Open Visual Cloud samples as well. The tutorial is tested with Microsoft Windows 10 v1809 build 17763.   
 
 ### Enabling Hyper-V and Installing Linux VM
 
