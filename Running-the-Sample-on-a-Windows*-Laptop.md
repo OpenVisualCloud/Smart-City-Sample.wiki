@@ -4,8 +4,13 @@ The tutorial works through the steps to run the Open Visual Cloud Smart-City sam
 
 - Follow the [instructions](https://docs.microsoft.com/en-us/virtualization/hyper-v-on-windows/quick-start/enable-hyper-v) to enable Hyper-V. A restart is needed to complete the Hyper-V setup.  
 - Launch the Hyper-V Manager and select to Quick Create Ubuntu 18.04 LTS.  
+
+[![Hyper-V Create Linux VM](images/create-vm.png)]
+
 - After the setup, click Connect to launch the VM and go through the Linux setup. You will end up with a running Linux Ubuntu 18.04 LTS distribution.  
 - The default VM disk size is about 12GB. We need to add additional disk space to the VM to be useful. Go to Hyper-V Manager and select to edit the Ubuntu 18.04 LTS settings. Click on the SCSI Controllers and then Add Hard Drive. Create a virtual hard drive of about 128GB.  
+
+[![Hyper-V Create Disk](images/create-disk.png)]
  
 ### Setting up Linux
 
