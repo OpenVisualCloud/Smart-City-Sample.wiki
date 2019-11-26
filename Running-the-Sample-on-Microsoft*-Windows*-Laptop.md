@@ -21,12 +21,12 @@ echo "/dev/sdb1 /mnt/dockerdisk ext4 defaults 0 0" | sudo tee -a /etc/fstab
 sudo mount -a
 ```
 
-- If you are behind a corporate firewall, we need to configure the proxy settings as follows (replacing the text with your corporate proxy settings):  
+- If you are behind a firewall, we need to configure the proxy settings as follows (replacing the text with your proxy settings):  
 
 ```bash
-export http_proxy=”your corporate firewall proxy setting”
-export https_proxy=”your corporate firewall proxy setting”
-export no_proxy=”your corporate firewall proxy setting”
+export http_proxy=”your proxy setting”
+export https_proxy=”your proxy setting”
+export no_proxy=”your proxy setting”
 printf "http_proxy=\"$http_proxy\"\nhttps_proxy=\"$https_proxy\"\nno_proxy=\"$no_proxy\"\n" | sudo tee -a /etc/environment
 printf "Acquire::http::Proxy \"$http_proxy\";\n" | sudo tee -a /etc/apt/apt.conf.d/proxy.conf
 ```
