@@ -60,7 +60,7 @@ sudo usermod -aG docker $USER
 
 At this time, you need to log out and re-login to allow the permission to take effect.
 
-- Setup the docker firewall proxy as follows if you are behind the corporate firewall:  
+- Setup the docker firewall proxy as follows if you are behind a firewall:  
 
 ```bash
 sudo mkdir -p /etc/systemd/system/docker.service.d       
