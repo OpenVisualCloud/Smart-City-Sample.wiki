@@ -114,7 +114,7 @@ make start_docker_swarm
 ### Trouble Shooting
 
 If you don't see the sample behaves, check the following settings:
-- Run ```docker service logs -f smtc_db```. Make sure the database is up and running. The most common issue of a database not running is that there is not enough memory. Shutdown the Linux VM and adjust the memory size in Hyper-V Manager. The sample requires a minimum of 2GB memory (1GB for database).   
+- Check the database logs: ```docker service logs -f smtc_db```. Make sure the database is up and running. The most common issue of a database not running is that there is not enough memory. Shutdown the Linux VM and adjust memory size in the Hyper-V Manager. The sample requires a minimum of 2GB memory (1GB for the database).   
 
-If the above does not help, please submit an issue in the github repo.  
+If the above does not address the issue, please submit the issue in the github repo.  
 
