@@ -103,13 +103,19 @@ make
  
 The ```cmake``` option ```NANALYTICS=1``` runs a single analytics instance on the laptop. Adjust as needed if you got a powerful laptop. 
 
-- Run the sample  
+- Run the sample:  
 
 ```bash
 make start_docker_swarm
 ```
  
 - Go back to Windows. Launch your Windows browser and points ```https://linux-vm-ip-address```. See the [Setting up Linux](#setting-up-linux) section for how to retrieve the Linux VM IP address. You should see the sample UI. If you see a browser warning about self-signed certificate, please accept it.
+
+- Stop the sample:
+
+```bash
+make stop_docker_swarm
+```
 
 ### Trouble Shooting
 
