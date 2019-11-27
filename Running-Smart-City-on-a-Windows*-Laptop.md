@@ -111,3 +111,10 @@ make start_docker_swarm
  
 - Go back to Windows. Launch your Windows browser and points ```https://linux-vm-ip-address```. See the [Setting up Linux](#setting-up-linux) section for how to retrieve the Linux VM IP address. You should see the sample UI. If you see a browser warning about self-signed certificate, please accept it.
 
+### Trouble Shooting
+
+If you don't see the sample behaves, check the following settings:
+- Run ```docker service logs -f smtc_db```. Make sure the database is up and running. The most common issue of a database not running is that there is not enough memory. Shutdown the Linux VM and adjust the memory size in Hyper-V Manager. The sample requires a minimum of 2GB memory (1GB for database).   
+
+If the above does not help, please submit an issue in the github repo.  
+
