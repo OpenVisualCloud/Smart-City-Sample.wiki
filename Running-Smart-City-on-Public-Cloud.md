@@ -52,8 +52,6 @@ docker swarm join --token SWMTKN-1-2jthey7uay7ym5ko1db4etp9lt5sjmi8u4qhkv4owe1ys
 
 ### Build Sample:
 
-Run the following commands to clone & build the sample:  
-
 ```bash
 git clone https://github.com/OpenVisualCloud/Smart-City-Sample.git
 cd Smart-City-Sample
