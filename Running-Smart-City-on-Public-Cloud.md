@@ -65,8 +65,6 @@ make
 
 ### Start Sample Service:
 
-Now, start the sample service:
-
 ```bash
 make start_docker_swarm
 ```
