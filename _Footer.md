@@ -1,2 +1,1 @@
----
-Powered by Open Visual Cloud [media and analytics](https://github.com/OpenVisualCloud/Dockerfiles) software stacks. 
+Powered by Open Visual Cloud [media and analytics software stacks](https://github.com/OpenVisualCloud/Dockerfiles). 
