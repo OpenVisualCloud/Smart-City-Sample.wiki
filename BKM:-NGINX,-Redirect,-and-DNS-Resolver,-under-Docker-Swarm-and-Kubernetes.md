@@ -53,7 +53,7 @@ See Also: [nginx.conf](https://github.com/OpenVisualCloud/Smart-City-Sample/blob
 
 ### Constructing Resolv.Conf
 
-While Docker Swarm uses a hard-coded DNS IP address `127.0.0.11`, Kubernetes DNS IP address is not fixed. To write for both Docker Swarm and Kubernetes, we need to figure out the DNS IP address at runtime, after the container is started and before NGINX starts. 
+While Docker Swarm uses a hard-coded DNS IP address `127.0.0.11`, The Kubernetes DNS IP address is not fixed. To write for both Docker Swarm and Kubernetes, we need to figure out the DNS IP address at runtime, after the container is started and before NGINX starts. 
 
 ```python
 def setup_nginx_resolver():
