@@ -1,5 +1,5 @@
 
-There are two modes of name resolutions going on when NGINX works within a container environment:   
+There are two modes of name resolution going on when NGINX works within a container environment:   
 - **Static Name Resolution**: If a service name is explicitly specified in the NGINX configuration file, for example, `proxypass http://backend-service;`, NGINX uses the system DNS resolver to resolve the service names. Under docker swarm or Kubernetes, the service names can be any deployed services. Namespace is applied automatically as specified under `/etc/resolv.conf`.      
 
 ---
