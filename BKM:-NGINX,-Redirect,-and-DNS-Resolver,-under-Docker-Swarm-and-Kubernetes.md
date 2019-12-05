@@ -67,6 +67,12 @@ def setup_nginx_resolver():
 
 where the `setup_nginx_resolver` function extracts the DNS IP address from the system `/etc/resolv.conf` and then writes to the NGINX configuration file `/etc/nginx/resolv.conf`. The `setup_nginx_resolver` function must run before NGINX starts.    
 
+---
+
+Needlessly to say, you need to set permission to make `/etc/nginx/resolv.conf` writeable.
+
+---
+
 See Also: [Setup NGINX Resolver](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/cloud/webc.py)  
 
 ### Kubernetes Namespace
