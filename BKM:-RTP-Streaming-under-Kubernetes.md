@@ -5,7 +5,7 @@ Under Kubernetes, a UDP port can be defined in multiple ways:
 
 ### HostPort
 
-We can declare a UDP port directly at the POD level:     
+We can declare a UDP port directly at the `POD` level:     
 
 ```yaml
 apiVersion: apps/v1
@@ -23,7 +23,7 @@ spec:
 
 ### NodePort
 
-Instead of exposing port at the POD level, we can also declare the port at `Service`:  
+Instead of exposing port at the POD level, we can also declare the port at the `Service` level:  
  
 ```yaml
 apiVersion: v1
