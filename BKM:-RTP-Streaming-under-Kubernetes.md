@@ -1,11 +1,11 @@
 
-RTP streaming (from an IP camera) requires to open multiple UDP ports. This presents challenge under Kubernetes, where a service must explicitly declare any open ports (one at a time as of v1.16.) To make things worse, if the container instance is replicated (say in a `Deployment`), each container instance must operate at different ranges of UDP ports to avoid port conflict on the same node.  
+RTP streaming (from an IP camera) requires to open multiple UDP ports. This presents a challenge under Kubernetes, where a service must explicitly declare any open ports. To make things worse, if the container is replicated, we need to make sure each container instance operates on different ranges of ports.  
 
-Under Kubernetes, a UDP port can be defined in multiple ways:   
+Under Kubernetes, we can declare an UDP port in multiple ways:   
 
 ### HostPort
 
-We can declare a UDP port directly at the `POD` level:     
+We can declare the UDP port directly at the `POD` level:     
 
 ```yaml
 apiVersion: apps/v1
@@ -23,7 +23,7 @@ spec:
 
 ### NodePort
 
-Instead of exposing port at the POD level, we can also declare the port at the `Service` level:  
+We can also define a service and declare the port at the `Service` level:  
  
 ```yaml
 apiVersion: v1
@@ -34,8 +34,8 @@ spec:
     protocol: UDP
 ```
 
-There are drawbacks with the above approaches:  
-- **Multiple Ports**: As of Kubernetes v1.16, there is no support to declare a range of ports. With RTP, we need to open multiple UDP ports (each serving a video or audio stream.) We can workaround this issue utilizing `m4` to generate the configuration:   
+There are a few drawbacks with the above approaches:  
+- **Multiple Ports**: As of Kubernetes v1.16, there is no support for declaring a range of ports. With RTP, we need to open multiple UDP ports (each serving a video or audio stream.) We can workaround this issue utilizing `m4` to generate the configuration:   
 
 ```yaml
 apiVersion: v1
@@ -50,13 +50,30 @@ forloop(`PORT',32546,32550,`dnl
 ```
 See Also: [forloop](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/script/forloop.m4)
 
-- **Replica Conflict**: If we plan to use replicas, declaring ports at the `service` or `POD` level is not a good idea. The declared ports will cause conflict when scheduling the `POD`s on the same node, unless we can explicitly control which replication instance uses which port (range.) This completely defeats the purpose of using replication.  
+- **Replica Conflict**: If we plan to use `replicas`, declaring ports at the `service` or `POD` level is not a good idea. The declared ports will cause conflict when scheduling replicated `POD`s on the same node. The workaround is to explicitly control which replicated instance uses which port (range.) This defeats the purpose of using `replicas`.  
 
 So the only viable (and happen-to-be the most reliable) solution is to use: 
 
 ### Host Network  
 
+Declaring a `POD` to run on the host network exposes the containers directly to the host network. There is no need to additionally declare UDP ports. As long as the RTP receiving code can handle port conflict, we can use `replicas` to run multiple `POD` instances on the same node.   
 
-TODO
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+spec:
+  replicas: 4
+  template:
+    spec:
+      enableServiceLinks: false
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      containers:
+        - name: ...
+          image: ...
+``` 
+where the `hostNetwork` setting exposes the POD to the host network. The `dnsPolicy` setting is critical here to allow the `POD` to still serve DNS and communicate back to any `PODs` or `Services` within the cluster network.  
 
- 
+See Also: [analytics.yaml.m4](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/deployment/kubernetes/analytics.yaml.m4)  
+
+Under Kubernetes, container instances exposing to the host network share the host `localhost` network. Thus we need to make sure that there is no local binding to the `localhost` network in the container process(es). With `replicas`, such binding may be in conflict or cause unexpected behavior.    
