@@ -30,7 +30,7 @@ See Also: [redirect.py](https://github.com/OpenVisualCloud/Smart-City-Sample/blo
 
 ### Configuring Redirection
 
-The NGINX configuration must specify a `redirect` block to specify where to pass on the request.  
+The NGINX configuration must define a `redirect` block to specify where to pass on the request.  
 
 ```sh
         location ~* ^/redirect/(.*?)/(.*?)/(.*)$ {
