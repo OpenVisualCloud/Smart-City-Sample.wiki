@@ -8,7 +8,7 @@ Note that if you use NGINX as your container entry point or command, your contai
 
 ---
 
-- **Dynamic Name Resolution**: If a service name is constructed at run time (typically used as part of the `X-Accel-Redirect` request), NGINX uses its own internal DNS resolver to cache the DNS data and resolve the names. We need to specify the cluster DNS IP address in the NGINX configuration as well as taking care of the namespace expansion. The rest sections describe the BKM of making `X-Accel-Redirect` work under Docker Swarm and Kubernetes.  
+- **Dynamic Name Resolution**: If a service name is constructed at runtime (typically used as part of the `X-Accel-Redirect` request), NGINX uses its own internal DNS resolver to cache the DNS data and resolve the names. We need to specify the cluster DNS IP address in the NGINX configuration as well as taking care of the namespace expansion. The rest sections describe the BKM of making `X-Accel-Redirect` work under Docker Swarm and Kubernetes.  
 
 ### X-Accel-Redirect
 
