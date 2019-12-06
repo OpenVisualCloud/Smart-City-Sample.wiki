@@ -77,7 +77,7 @@ See Also: [Setup NGINX Resolver](https://github.com/OpenVisualCloud/Smart-City-S
 
 ### Kubernetes Namespace
 
-NGINX does not understand Kubernetes namespace thus all service names must be specified as fully qualified names in the request. For example, for the default name space, a service name must be specified as `<service>.default.svc.cluster.local`.   
+NGINX does not understand Kubernetes namespace thus the service name must be specified as a fully qualified name in the request. For example, for the default name space, the service name must be specified as `<service>.default.svc.cluster.local`.   
 
 
 
