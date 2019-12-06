@@ -47,13 +47,13 @@ The NGINX configuration must define a `redirect` block to specify where to pass 
 
 where `/etc/nginx/resolv.conf` is a file we will construct to tell NGINX where to look for external DNS. The `proxy_set_header` and `proxy_pass` lines ensure that NGINX redirects the request to the specified service.  
 
-If you only plan to use Docker Swarm, then you can replace the line `include resolver.conf` with `resolver 127.0.0.11;`. Kubernetes requires more attention thus we must construct the resolver configuration at runtime. 
+If you only plan to use Docker Swarm, then you can replace the line `include resolv.conf` with `resolver 127.0.0.11;`. Kubernetes requires more attention thus we must construct the resolver configuration at runtime. 
 
 See Also: [nginx.conf](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/cloud/nginx.conf)
 
 ### Constructing Resolv.Conf
 
-While Docker Swarm uses a hard-coded DNS IP address `127.0.0.11`, The Kubernetes DNS IP address is not fixed. To write for both Docker Swarm and Kubernetes, we need to figure out the DNS IP address at runtime, after the container is started and before NGINX starts. 
+While Docker Swarm uses a hard-coded DNS IP address `127.0.0.11`, the Kubernetes DNS IP address is not fixed. To write for both Docker Swarm and Kubernetes, we need to figure out the DNS IP address at runtime, after the container is started and before NGINX starts. 
 
 ```python
 def setup_nginx_resolver():
@@ -69,7 +69,7 @@ where the `setup_nginx_resolver` function extracts the DNS IP address from the s
 
 ---
 
-Needlessly to say, you need to set permission to make `/etc/nginx/resolv.conf` writeable.
+Needlessly to say, you need to set permission to make `/etc/nginx/resolv.conf` writable.
 
 ---
 
@@ -77,7 +77,7 @@ See Also: [Setup NGINX Resolver](https://github.com/OpenVisualCloud/Smart-City-S
 
 ### Kubernetes Namespace
 
-NGINX does not understand Kubernetes namespace thus all service names must be specified in full in the request. For example, for the default name space, a service name must be specified as `<service>.default.svc.cluster.local`.   
+NGINX does not understand Kubernetes namespace thus all service names must be specified as fully qualified names in the request. For example, for the default name space, a service name must be specified as `<service>.default.svc.cluster.local`.   
 
 
 
