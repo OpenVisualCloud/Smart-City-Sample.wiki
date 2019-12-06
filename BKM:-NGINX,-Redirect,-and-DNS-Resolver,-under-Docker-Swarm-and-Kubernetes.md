@@ -45,7 +45,7 @@ The NGINX configuration must define a `redirect` block to specify where to pass 
         }
 ```
 
-where `/etc/nginx/resolver.conf` is a file we will construct at runtime to tell NGINX where to look for external DNS. The line `proxy_set_header` and `proxy_pass` ensure that NGINX redirects the request to the specified service.  
+where `/etc/nginx/resolv.conf` is a file we will construct to tell NGINX where to look for external DNS. The `proxy_set_header` and `proxy_pass` lines ensure that NGINX redirects the request to the specified service.  
 
 If you only plan to use Docker Swarm, then you can replace the line `include resolver.conf` with `resolver 127.0.0.11;`. Kubernetes requires more attention thus we must construct the resolver configuration at runtime. 
 
