@@ -14,7 +14,7 @@ To count the crowd, sum the values of the output matrix of the model.
 
 ### Convert Model to the IR Format
 
-The author shares the training code at `https://github.com/leeyeehoo/CSRNet-pytorch`, in the `PyTorch` format. There is no pre-trained model weights. There is another implementation in the `Keras` format on `https://github.com/Neerajj9/CSRNet-keras`. We use the weight files in our project. It’s also trained on the `ShanghaiTech` dataset.  
+The author shares the training code at [`https://github.com/leeyeehoo/CSRNet-pytorch`](https://github.com/leeyeehoo/CSRNet-pytorch), in the `PyTorch` format. There is no pre-trained model weights. There is another implementation in the `Keras` format at [`https://github.com/Neerajj9/CSRNet-keras`](https://github.com/Neerajj9/CSRNet-keras). We use the weight files in our project. It’s also trained on the `ShanghaiTech` dataset.  
 
 The Intel OpenVINO Model Optimizer (MO) tool can't convert the `Keras` model directly, so we first convert it to the `tensorflow` format by the `h5_to_pb.py` python script. Please note the input `keras` path. Then use the MO tools to convert the `tensorflow` model (.pb) to IR files as follows:  
 
