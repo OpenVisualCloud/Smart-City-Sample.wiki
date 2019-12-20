@@ -4,7 +4,7 @@ There are two modes of name resolution going on when NGINX works within a contai
 
 ---
 
-Note that if you use NGINX as your container entry point or command, your container instance may fail a few times (depending on the service startup order) until the depending service is up and running (thus the service name can be resolved.) This is the expected behavior.   
+Note that if you use NGINX as your container entry point or command, your container instance may fail a few times (depending on the service startup order) until the dependent service is up and running (thus the service name can be resolved.) This is the expected behavior.   
 
 ---
 
