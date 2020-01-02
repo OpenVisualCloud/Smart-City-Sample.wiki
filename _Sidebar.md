@@ -1,4 +1,4 @@
-### Design
+### Introduction
 - [Database Search](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/doc/search.md)  
 
 ### Setup
