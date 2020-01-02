@@ -2,6 +2,7 @@
 - [Setup Docker Swarm](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/deployment/docker-swarm/README.md)  
 - [Setup Kubernetes](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/deployment/kubernetes/README.md)   
 - [Setup VCAC-A](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/doc/vcac-a.md)   
+- [Build Options](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/doc/cmake.md)  
 
 ### Tutorial
 - [Running Smart City on Windows* Laptop](https://github.com/OpenVisualCloud/Smart-City-Sample/wiki/Tutorial:-Running-Smart-City-on-a-Windows*-Laptop)
