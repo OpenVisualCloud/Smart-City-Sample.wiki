@@ -18,7 +18,7 @@ cmake -DPLATFORM=Xeon -DSCENARIO=stadium -DNOFFICES=1 -DNCAMERAS=8,0,0 -DNANALYT
 
 ### Crowd Counting
 Crowd counting calculate how many people seat in each seating zone inside the stadium. We separate the stadium into 8 zones, East Wing, North East Wing, North Wing, North West Wing, West Wing, South West Wing, South Wing, South East Wing. Each zone is currently surveilled by one camera, but can be expanded to multiple zones as well. 
-- [`gvadetect`](https://github.com/opencv/gst-video-analytics/wiki/gvadetect) plus [`CSRNet model`](https://github.com/OpenVisualCloud/Smart-City-Sample/wiki/BKM:-Use-CSRnet-to-Count-Crowded-People) are used as first step to detect total crowd number in the frame;
+- [`gvainference`](https://github.com/opencv/gst-video-analytics/wiki/gvainference) plus [`CSRNet model`](https://github.com/OpenVisualCloud/Smart-City-Sample/wiki/BKM:-Use-CSRnet-to-Count-Crowded-People) are used as first step to detect total crowd number in the frame;
 - gvapython plus custom transform do the post processing for crowd counting with a bitmask algorithm: a list of zone number and its polygons that covered by the camera are sending to the cumstom transform along with the gvadetect result. We made a bitmask for each zone, and count crowd number only inside the bitmask.
 - to adjust bitmask for your own fixed camera, go [`sensor-info.json`](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/maintenance/db-init/sensor-info.json) to add your own defined polygon.
 - to define your own zonemap, go [`zonemap-37.39856d-121.94866.json`](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/cloud/html/images/stadium/zonemap-37.39856d-121.94866.json) to add polygons for each zone.
@@ -33,6 +33,10 @@ cmake -DPLATFORM=Xeon -DSCENARIO=stadium -DNOFFICES=1 -DNCAMERAS=0,8,0 -DNANALYT
 [[images/smtc_crowd_counting.png]] 
 
 ### Queue Counting
+Queue counting calculate how many people is in the restaurant, meeting room, phone booth or elevator etc. 
+- [`gvadetect`](https://github.com/opencv/gst-video-analytics/wiki/gvadetect) plus [`person-detection-retail-0013`](https://docs.openvinotoolkit.org/2018_R5/_docs_Retail_object_detection_pedestrian_rmnet_ssd_0013_caffe_desc_person_detection_retail_0013.html) are used as to detect people in the frame as bounding box;
+- It shares the same object-detection docker image with ad-insertion sample, same va pipeline with different IR models. (Ad-insertion uses [`gvadetect`](https://github.com/opencv/gst-video-analytics/wiki/gvadetect) plus [`person-vehicle-bike-detection-crossroad-0078`](https://docs.openvinotoolkit.org/2019_R1/_person_vehicle_bike_detection_crossroad_0078_description_person_vehicle_bike_detection_crossroad_0078.html))
+ 
 ```
 cd build
 cmake -DPLATFORM=Xeon -DSCENARIO=stadium -DNOFFICES=1 -DNCAMERAS=0,0,8 -DNANALYTICS=0,0,8 FRAMEWORK=gst ..
