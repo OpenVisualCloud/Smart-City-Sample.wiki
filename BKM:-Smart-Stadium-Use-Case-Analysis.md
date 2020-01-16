@@ -26,7 +26,7 @@ cmake -DPLATFORM=Xeon -DSCENARIO=stadium -DNOFFICES=1 -DNCAMERAS=0,8,0 -DNANALYT
 ```
 | Bitmask1| Bitmask2|
 |:-------:|:-------:|
-|<IMG src="images/bitmask.png" width="100%"></IMG>|<IMG src="images/bitmask.png" width="100%"></IMG>|
+|<IMG src="images/bitmask.png" width="100%"></IMG>|<IMG src="images/bitmask2.png" width="100%"></IMG>|
 
 [[images/smtc_crowd_counting.png]] 
 
