@@ -1,0 +1,40 @@
+### Problem Statement
+
+The smart stadium scenario focuses on different counting techniques, including entrance people counting, service-point queue counting, and stadium seating zone crowd counting. Each use case implemented different gva plugin, IR models and custom transform to suit for different counting requirement. We will compare them below. 
+
+### Use Case Configuration
+Please refer to [`CMake Options`](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/doc/cmake.md) for detailed instructions on how to set up each use case.
+
+### People Counting
+People counting calculate how many people pass through the entrance in the past 5 secs. 
+- [`gvadetect`](https://github.com/opencv/gst-video-analytics/wiki/gvadetect) plus [`person-vehicle-bike-detection-crossroad-0078`](https://docs.openvinotoolkit.org/2019_R1/_person_vehicle_bike_detection_crossroad_0078_description_person_vehicle_bike_detection_crossroad_0078.html) are used as first step to detect people in the frame as bounding box;
+- [`gvaclassify`](https://github.com/opencv/gst-video-analytics/wiki/gvaclassify) plus [`person-reidentification-retail-0079`](https://docs.openvinotoolkit.org/2018_R5/_docs_Retail_object_reidentification_pedestrian_rmnet_based_0079_caffe_desc_person_reidentification_retail_0079.html) to extract people's feature;
+- gvapython plus custom transform do the post processing for people counting with a sliding-window algorithm: the feature vector are saved in a pool with timestamp attached to each person. for each new frame, we compare the recently deteced people with the people in the pool. If the person feature is save before, we just update his timestamp; otherwise, we push the new people into the pool. At the end, we loop around the pool, anyone disappeared for more than 5 sec, we remove them out of the pool to keep the pool size small. 
+```
+cd build
+cmake -DPLATFORM=Xeon -DSCENARIO=stadium -DNOFFICES=1 -DNCAMERAS=8,0,0 -DNANALYTICS=8,0,0 FRAMEWORK=gst ..
+```
+[[images/smtc_people_counting.png]]
+
+### Crowd Counting
+```
+cd build
+cmake -DPLATFORM=Xeon -DSCENARIO=stadium -DNOFFICES=1 -DNCAMERAS=0,8,0 -DNANALYTICS=0,8,0 FRAMEWORK=gst ..
+```
+[[images/smtc_crowd_counting.png]] 
+
+### Queue Counting
+```
+cd build
+cmake -DPLATFORM=Xeon -DSCENARIO=stadium -DNOFFICES=1 -DNCAMERAS=0,0,8 -DNANALYTICS=0,0,8 FRAMEWORK=gst ..
+```
+[[images/smtc_queue_counting.png]]
+
+### Combined Use Cases
+```
+cd build
+cmake -DPLATFORM=Xeon -DSCENARIO=stadium -DNOFFICES=1 -DNCAMERAS=2,2,2 -DNANALYTICS=2,2,2 FRAMEWORK=gst ..
+```
+[[images/smart_stadium1.png]]
+[[images/smart_stadium2.png]]
+[[images/smart_stadium3.png]]
