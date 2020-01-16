@@ -17,10 +17,17 @@ cmake -DPLATFORM=Xeon -DSCENARIO=stadium -DNOFFICES=1 -DNCAMERAS=8,0,0 -DNANALYT
 [[images/smtc_people_counting.png]]
 
 ### Crowd Counting
+Crowd counting calculate how many people seat in each seating zone inside the stadium. We separate the stadium into 8 zones, East Wing, North East Wing, North Wing, North West Wing, West Wing, South West Wing, South Wing, South East Wing. Each zone is currently surveilled by one camera, but can be expanded to multiple zones as well. 
+- [`gvadetect`](https://github.com/opencv/gst-video-analytics/wiki/gvadetect) plus [`CSRNet model`](https://github.com/OpenVisualCloud/Smart-City-Sample/wiki/BKM:-Use-CSRnet-to-Count-Crowded-People) are used as first step to detect total crowd number in the frame;
+- gvapython plus custom transform do the post processing for crowd counting with a bitmask algorithm: a list of zone number and its polygons that covered by the camera are sending to the cumstom transform along with the gvadetect result. We made a bitmask for each zone, and count crowd number only inside the bitmask.  
 ```
 cd build
 cmake -DPLATFORM=Xeon -DSCENARIO=stadium -DNOFFICES=1 -DNCAMERAS=0,8,0 -DNANALYTICS=0,8,0 FRAMEWORK=gst ..
 ```
+| Bitmask1| Bitmask2|
+|:-------:|:-------:|
+|<IMG src="images/bitmask.png" width="100%"></IMG>|<IMG src="images/bitmask.png" width="100%"></IMG>|
+
 [[images/smtc_crowd_counting.png]] 
 
 ### Queue Counting
