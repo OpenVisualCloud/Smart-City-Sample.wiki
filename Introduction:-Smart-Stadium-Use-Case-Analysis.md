@@ -49,6 +49,15 @@ All three use cases can be combined together. Below is an example of 2 people co
 cd build
 cmake -DPLATFORM=Xeon -DSCENARIO=stadium -DNOFFICES=1 -DNCAMERAS=2,2,2 -DNANALYTICS=2,2,2 FRAMEWORK=gst ..
 ```
+
+- Smart Stadium main UI page
+
 [[images/stadium/smart_stadium1.png]]
+
+- Smart Stadium Camera Surveillance page (input the sensor id or set sensor=* for all, drag video into the main window)
+
 [[images/stadium/smart_stadium2.png]]
+
+- Smart Stadium VA analysis page (click the magnifier icon and drag video into the main window)
+
 [[images/stadium/smart_stadium3.png]]
