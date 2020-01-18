@@ -8,13 +8,13 @@ Traffic scenario calculates how many vehicle/pedestrian pass through the camera.
  
 ```
 cd build
-cmake -DPLATFORM=Xeon -DSCENARIO=traffic -DNOFFICES=1 -DNCAMERAS=5,0,0 -DNANALYTICS=3,0,0 FRAMEWORK=gst ..
+cmake -DPLATFORM=Xeon -DSCENARIO=traffic -DNOFFICES=1 -DNCAMERAS=5 -DNANALYTICS=3 FRAMEWORK=gst ..
 ```
 [[images/traffic/smtc_traffic.png]]
 
 ```
 cd build
-cmake -DPLATFORM=Xeon -DSCENARIO=traffic -DNOFFICES=3 -DNCAMERAS=5,0,0 -DNANALYTICS=3,0,0 FRAMEWORK=gst ..
+cmake -DPLATFORM=Xeon -DSCENARIO=traffic -DNOFFICES=3 -DNCAMERAS=5 -DNANALYTICS=3 FRAMEWORK=gst ..
 ```
 [[images/traffic/smtc_traffic2.png]]
 
