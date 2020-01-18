@@ -1,6 +1,7 @@
 ### Introduction
 - [Database Search](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/doc/search.md) 
-- [Smart Stadium Use Case](https://github.com/OpenVisualCloud/Smart-City-Sample/wiki/Smart-Stadium-Use-Case) 
+- [Traffic Scenario](https://github.com/OpenVisualCloud/Smart-City-Sample/wiki/Smart-City:-Traffic-Scenario) 
+- [Stadium Scenario](https://github.com/OpenVisualCloud/Smart-City-Sample/wiki/Smart-City:-Stadium-Scenario) 
 
 ### Setup
 - [Setup Docker Swarm](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/deployment/docker-swarm/README.md)  
