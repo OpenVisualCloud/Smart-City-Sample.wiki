@@ -7,8 +7,8 @@ Please refer to [`CMake Options`](https://github.com/OpenVisualCloud/Smart-City-
 ### People Counting
 People counting calculates how many people pass through the entrance in the past 5 secs. 
 - [`gvadetect`](https://github.com/opencv/gst-video-analytics/wiki/gvadetect) plus [`person-vehicle-bike-detection-crossroad-0078`](https://docs.openvinotoolkit.org/2019_R1/_person_vehicle_bike_detection_crossroad_0078_description_person_vehicle_bike_detection_crossroad_0078.html) are used as the first step to detect people in the frame as bounding box;
-- [`gvaclassify`](https://github.com/opencv/gst-video-analytics/wiki/gvaclassify) plus [`person-reidentification-retail-0079`](https://docs.openvinotoolkit.org/2018_R5/_docs_Retail_object_reidentification_pedestrian_rmnet_based_0079_caffe_desc_person_reidentification_retail_0079.html) are used to extract people's feature next;
-- gvapython plus custom transform do the post processing for people counting with a sliding-window algorithm: the feature vector are saved in a pool with timestamp attached to each person. For each new frame, we compare the recently detected people with the people in the pool. If the person's feature is saved before, we just update his timestamp; otherwise, we push the new people's feature into the pool. At the end of each frame update, we loop around the pool, anyone disappears for more than 5 sec, we remove them out of the pool to keep the size small. 
+- [`gvaclassify`](https://github.com/opencv/gst-video-analytics/wiki/gvaclassify) plus [`person-reidentification-retail-0079`](https://docs.openvinotoolkit.org/2018_R5/_docs_Retail_object_reidentification_pedestrian_rmnet_based_0079_caffe_desc_person_reidentification_retail_0079.html) are used to extract people's feature for next step usage;
+- gvapython plus custom transform do the post processing for people counting with a sliding-window algorithm: the feature vector are saved in a pool with timestamp attached to each person. For each new frame, we compare the recently detected people with the people in the pool. If the person's feature is saved before, we just update his timestamp; otherwise, we push the new people's feature into the pool. At the end of each frame update, we loop around the pool, anyone disappears for more than 5 sec, we remove him out of the pool to keep the size small. 
 ```
 cd build
 cmake -DPLATFORM=Xeon -DSCENARIO=stadium -DNOFFICES=1 -DNCAMERAS=8,0,0 -DNANALYTICS=8,0,0 FRAMEWORK=gst ..
@@ -25,7 +25,7 @@ Crowd counting calculates how many people seat in each seating zone in the stadi
 cd build
 cmake -DPLATFORM=Xeon -DSCENARIO=stadium -DNOFFICES=1 -DNCAMERAS=0,8,0 -DNANALYTICS=0,8,0 FRAMEWORK=gst ..
 ```
-| Bitmask1| Bitmask2|
+| Bitmask Sample 1| Bitmask Sample 2|
 |:-------:|:-------:|
 |<IMG src="images/stadium/bitmask.png" width="100%"></IMG>|<IMG src="images/stadium/bitmask2.png" width="100%"></IMG>|
 
@@ -57,6 +57,6 @@ cmake -DPLATFORM=Xeon -DSCENARIO=stadium -DNOFFICES=1 -DNCAMERAS=2,2,2 -DNANALYT
 
 [[images/stadium/smart_stadium2.png]]
 
-- Smart Stadium VA analysis page (click the magnifier icon [[images/zoom-in.png]] and drag video into the main window)
+- Smart Stadium VA analysis page (click the zoom-in icon [[images/zoom-in.png]] and drag video into the main window to enter the VA analysis page, click the zoom-out icon [[images/zoom-out.png]] to get back to camera surveillance page)
 
 [[images/stadium/smart_stadium3.png]]
