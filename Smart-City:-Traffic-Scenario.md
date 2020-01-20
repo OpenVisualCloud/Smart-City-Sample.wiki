@@ -12,6 +12,8 @@ cmake -DPLATFORM=Xeon -DSCENARIO=traffic -DNOFFICES=1 -DNCAMERAS=5 -DNANALYTICS=
 ```
 [[images/traffic/smtc_one_office.png]]
 
+Different from stadium scenario, traffic scenario can deploy multiple offices. Below is an example of deploying three offices with two cameras on each office.
+
 ```
 cd build
 cmake -DPLATFORM=Xeon -DSCENARIO=traffic -DNOFFICES=3 -DNCAMERAS=2 -DNANALYTICS=2 FRAMEWORK=gst ..
