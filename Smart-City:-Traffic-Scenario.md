@@ -12,7 +12,7 @@ cmake -DPLATFORM=Xeon -DSCENARIO=traffic -DNOFFICES=1 -DNCAMERAS=5 -DNANALYTICS=
 ```
 [[images/traffic/smtc_one_office.png]]
 
-Different from stadium scenario, traffic scenario can deploy multiple offices. Below is an example of deploying three offices with two cameras on each office.
+Different from stadium scenario, traffic scenario can deploy multiple offices. Below is an example of deploying three offices with two cameras on each office. Please refer to [`Customize Sensors`](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/sensor/README.md) and [`Customize Map`](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/doc/extend.md) on how to customize configuration.
 
 ```
 cd build
