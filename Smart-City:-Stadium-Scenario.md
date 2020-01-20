@@ -1,5 +1,5 @@
 
-The smart stadium scenario focuses on different counting techniques, including entrance people counting, service-point queue counting, and stadium seating zone crowd counting. Each use case implemented different gva plugin, IR models and custom transform to suit for different counting requirement. We will compare them below. 
+The smart stadium scenario focuses on different counting techniques, including entrance people counting, service-point queue counting, and stadium seating zone crowd counting. Each use case implemented different [`GVA plugin`](https://github.com/opencv/gst-video-analytics/wiki/Getting-Started-Guide-%5BR3.1%202019%5D) (Gstreamer Video Analytics plugin), IR models from [`OpenVino Pre-Trained Models`](https://docs.openvinotoolkit.org/2019_R1/_docs_Pre_Trained_Models.html) and custom transform to suit for different counting requirement. We will compare them below. 
 
 ### Use Case Configuration
 Please refer to [`CMake Options`](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/doc/cmake.md) for detailed instructions on how to set up each use case.
