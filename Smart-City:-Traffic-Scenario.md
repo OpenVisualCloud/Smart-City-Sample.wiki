@@ -1,4 +1,4 @@
-The traffic scenario measures vehicle/pedestrian flow for traffic planning purpose.
+The traffic scenario measures vehicle/pedestrian flow for traffic planning purpose. It implemented [`GVA plugin`](https://github.com/opencv/gst-video-analytics/wiki/Getting-Started-Guide-%5BR3.1%202019%5D) (Gstreamer Video Analytics plugin) with IR model from [`OpenVino Pre-Trained Models`](https://docs.openvinotoolkit.org/2019_R1/_docs_Pre_Trained_Models.html) to suit for the counting requirement. 
 
 ### Use Case Configuration
 Please refer to [`CMake Options`](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/doc/cmake.md) for detailed instructions on how to set up traffic scenario.
@@ -20,3 +20,18 @@ cmake -DPLATFORM=Xeon -DSCENARIO=traffic -DNOFFICES=3 -DNCAMERAS=2 -DNANALYTICS=
 ```
 [[images/traffic/smtc_three_offices.png]]
 
+### UI configuration
+You can move around real-time camera display screen, track the statistic window and look into each analytics result. Besides, we provide layout configuration and settings configuration to suit for different video analytics and display requirement. 
+
+- Smart Traffic main UI page (click the layout icon [[images/layout.png]] to configure your preferred layout, click the settings icon [[images/setting.png]] to configure VA configuration)
+
+[[images/traffic/layout.png]]
+[[images/traffic/settings.png]]
+
+- Smart Traffic Camera Surveillance page (input the sensor id or set sensor=* for all, drag video into the main window)
+
+[[images/traffic/smart_traffic2.png]]
+
+- Smart Traffic VA analysis page (click the zoom-in icon [[images/zoom-in.png]] and drag video into the main window to enter the VA analysis page, click the zoom-out icon [[images/zoom-out.png]] to get back to camera surveillance page)
+
+[[images/traffic/smart_traffic3.png]]
