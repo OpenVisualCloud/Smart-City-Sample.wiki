@@ -1,7 +1,7 @@
 The traffic scenario measures vehicle/pedestrian flow for traffic planning purpose.  
 
 ### Use Case Configuration
-Please refer to [`CMake Options`](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/doc/cmake.md) for detailed instructions on how to set up traffic scenario.
+Please refer to [`CMake Options`](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/doc/cmake.md) for detailed instructions on how to set up traffic scenario. Please refer to [`Customize Sensors`](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/sensor/README.md) and [`Customize Map`](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/doc/extend.md) on how to customize map, camera, office configuration.
 
 ### Traffic Surveillance
 Traffic scenario calculates how many vehicle/pedestrian pass through the camera. [`gvadetect`](https://github.com/opencv/gst-video-analytics/wiki/gvadetect) plus [`person-vehicle-bike-detection-crossroad-0078`](https://docs.openvinotoolkit.org/2019_R1/_person_vehicle_bike_detection_crossroad_0078_description_person_vehicle_bike_detection_crossroad_0078.html) are used to detect vehicle/bike/person in the frame as bounding box. Please refer to [`GVA plugin`](https://github.com/opencv/gst-video-analytics/wiki/Getting-Started-Guide-%5BR3.1%202019%5D) (Gstreamer Video Analytics plugin) and [`OpenVino Pre-Trained Models`](https://docs.openvinotoolkit.org/2019_R1/_docs_Pre_Trained_Models.html) to know more details about VA pipeline selection.
@@ -12,7 +12,7 @@ cmake -DPLATFORM=Xeon -DSCENARIO=traffic -DNOFFICES=1 -DNCAMERAS=5 -DNANALYTICS=
 ```
 [[images/traffic/smtc_one_office.png]]
 
-Different from stadium scenario, traffic scenario can deploy multiple offices. Below is an example of deploying three offices with two cameras on each office. Please refer to [`Customize Sensors`](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/sensor/README.md) and [`Customize Map`](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/doc/extend.md) on how to customize configuration.
+Different from stadium scenario, traffic scenario can deploy multiple offices. Below is an example of deploying three offices with two cameras on each office. 
 
 ```
 cd build
