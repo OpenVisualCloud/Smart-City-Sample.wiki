@@ -25,8 +25,9 @@ You can move around real-time camera display screen, track the statistic window 
 
 - Smart Traffic main UI page (click the layout icon [[images/layout.png]] to configure your preferred layout, click the settings icon [[images/setting.png]] to configure VA configuration)
 
-[[images/traffic/layout.png]]
-[[images/traffic/settings.png]]
+| Layout Configuration| Settings Configuration|
+|:-------:|:-------:|
+|<IMG src="images/traffic/layout.png" width="100%"></IMG>|<IMG src="images/traffic/settings.png" width="100%"></IMG>|
 
 - Smart Traffic Camera Surveillance page (input the sensor id or set sensor=* for all, drag video into the main window)
 
