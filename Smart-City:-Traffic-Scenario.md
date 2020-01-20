@@ -1,10 +1,10 @@
-The traffic scenario measures vehicle/pedestrian flow for traffic planning purpose. It implemented [`GVA plugin`](https://github.com/opencv/gst-video-analytics/wiki/Getting-Started-Guide-%5BR3.1%202019%5D) (Gstreamer Video Analytics plugin) with IR model from [`OpenVino Pre-Trained Models`](https://docs.openvinotoolkit.org/2019_R1/_docs_Pre_Trained_Models.html) to suit for the counting requirement. 
+The traffic scenario measures vehicle/pedestrian flow for traffic planning purpose.  
 
 ### Use Case Configuration
 Please refer to [`CMake Options`](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/doc/cmake.md) for detailed instructions on how to set up traffic scenario.
 
 ### Traffic Surveillance
-Traffic scenario calculates how many vehicle/pedestrian pass through the camera. 
+Traffic scenario calculates how many vehicle/pedestrian pass through the camera. [`gvadetect`](https://github.com/opencv/gst-video-analytics/wiki/gvadetect) plus [`person-vehicle-bike-detection-crossroad-0078`](https://docs.openvinotoolkit.org/2019_R1/_person_vehicle_bike_detection_crossroad_0078_description_person_vehicle_bike_detection_crossroad_0078.html) are used to detect vehicle/bike/person in the frame as bounding box. Please refer to [`GVA plugin`](https://github.com/opencv/gst-video-analytics/wiki/Getting-Started-Guide-%5BR3.1%202019%5D) (Gstreamer Video Analytics plugin) and [`OpenVino Pre-Trained Models`](https://docs.openvinotoolkit.org/2019_R1/_docs_Pre_Trained_Models.html) to know more details about VA pipeline selection.
  
 ```
 cd build
