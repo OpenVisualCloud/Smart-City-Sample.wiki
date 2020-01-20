@@ -29,7 +29,7 @@ You can move around real-time camera display screen, track the statistic window 
 |:-------:|:-------:|
 |<IMG src="images/traffic/layout.png" width="100%"></IMG>|<IMG src="images/traffic/settings.png" width="100%"></IMG>|
 
-- Smart Traffic Camera Surveillance page (input the sensor id or set sensor=* for all, drag video into the main window)
+- Smart Traffic Camera Surveillance page (double click any of the cameras to switch to camera surveillance page, input the sensor id or set sensor=* for all, drag video into the main window)
 
 [[images/traffic/smart_traffic2.png]]
 
