@@ -57,6 +57,6 @@ cmake -DPLATFORM=Xeon -DSCENARIO=stadium -DNOFFICES=1 -DNCAMERAS=2,2,2 -DNANALYT
 
 [[images/stadium/smart_stadium2.png]]
 
-- Smart Stadium VA analysis page (click the magnifier icon and drag video into the main window)
+- Smart Stadium VA analysis page (click the magnifier icon [[images/zoom-in.png]]<IMG src="images/stadium/bitmask.png" width="100%"> and drag video into the main window)
 
 [[images/stadium/smart_stadium3.png]]
