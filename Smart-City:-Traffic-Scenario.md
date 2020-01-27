@@ -24,7 +24,7 @@ make
 
 ### Map UI
 
-The sample shows a map centered around the office location(s) and the sensors. You can move around the map to zoom in to specific sensor location. The line between a sensor and the office shows the data rate and the connection status: a **black** line means the sensor is not connected, **green** connected, and **red** disconnected. 
+The sample shows a map centered around the office location(s) and the sensors. You can move around the map to zoom in to specific sensor location. The line between a sensor and the office shows the data rate and the connection status: a **black** line means the sensor is not connected, <span style="color:green">**green**</span> connected, and <span style="color:red">**red**</span> disconnected. 
 
 Hover the the sensor icon to show the sensor information, and click on it to show the sensor recordings (the most recent few seconds.) You can click on the video to review the detailed sensor recordings. Above the sensor there is the statistics icon, where you can click to reveal the traffic statistics chart. 
 
