@@ -1,38 +1,53 @@
 The traffic scenario measures vehicle/pedestrian flow for traffic planning purpose.  
 
-### Use Case Configuration
-Please refer to [`CMake Options`](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/doc/cmake.md) for detailed instructions on how to set up traffic scenario. Please refer to [`Customize Sensors`](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/sensor/README.md) and [`Customize Map`](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/doc/extend.md) on how to customize map, camera, office configuration.
+### Configuration
 
-### Traffic Surveillance
-Traffic scenario calculates how many vehicle/pedestrian pass through the camera. [`gvadetect`](https://github.com/opencv/gst-video-analytics/wiki/gvadetect) plus [`person-vehicle-bike-detection-crossroad-0078`](https://docs.openvinotoolkit.org/2019_R1/_person_vehicle_bike_detection_crossroad_0078_description_person_vehicle_bike_detection_crossroad_0078.html) are used to detect vehicle/bike/person in the frame as bounding box. Please refer to [`GVA plugin`](https://github.com/opencv/gst-video-analytics/wiki/Getting-Started-Guide-%5BR3.1%202019%5D) (Gstreamer Video Analytics plugin) and [`OpenVino Pre-Trained Models`](https://docs.openvinotoolkit.org/2019_R1/_docs_Pre_Trained_Models.html) to know more details about VA pipeline selection.
- 
-```
+Follow the [Build Options](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/doc/cmake.md) to set up the traffic scenario. 
+
+```bash
 cd build
-cmake -DPLATFORM=Xeon -DSCENARIO=traffic -DNOFFICES=1 -DNCAMERAS=5 -DNANALYTICS=4 FRAMEWORK=gst ..
+cmake -DPLATFORM=Xeon -DSCENARIO=traffic -DNOFFICES=1 -DNCAMERAS=5 -DNANALYTICS=4 ..
+make
 ```
+
 [[images/traffic/smtc_one_office.png]]
 
-Different from stadium scenario, traffic scenario can deploy multiple offices. Below is an example of deploying three offices with two cameras on each office. 
+To setup multiple offices (<=3), specify the `NOFFICES` value during `cmake', as follows:   
 
-```
+```bash
 cd build
-cmake -DPLATFORM=Xeon -DSCENARIO=traffic -DNOFFICES=3 -DNCAMERAS=2 -DNANALYTICS=2 FRAMEWORK=gst ..
+cmake -DPLATFORM=Xeon -DSCENARIO=traffic -DNOFFICES=3 -DNCAMERAS=2 -DNANALYTICS=2 ..
+make
 ```
+
 [[images/traffic/smtc_three_offices.png]]
 
-### UI configuration
-You can move around real-time camera display screen, track the statistic window and look into each analytics result. Besides, we provide layout configuration and settings configuration to suit for different video analytics and display requirement. 
+### Map UI
 
-- Smart Traffic main UI page (click the layout icon [[images/layout.png]] to configure your preferred layout, click the settings icon [[images/setting.png]] to configure VA configuration)
+The sample shows a map centered around the office location(s) and the sensors. You can move around the map to zoom in to specific sensor location. The line between a sensor and the office shows the data rate and the connection status: a **black** line means the sensor is not connected, **green** connected, and **red** disconnected. 
 
-| Layout Configuration| Settings Configuration|
+Hover the the sensor icon to show the sensor information, and click on it to show the sensor recordings (the most recent few seconds.) You can click on the video to review the detailed sensor recordings. Above the sensor there is the statistics icon, where you can click to reveal the traffic statistics chart. 
+
+Click the [[images/layout.png]] icon  to configure the sample layout, and the [[images/setting.png]] icon to configure the sample setting:  
+
+| Layout | Setting |
 |:-------:|:-------:|
-|<IMG src="images/traffic/layout.png" width="100%"></IMG>|<IMG src="images/traffic/settings.png" width="100%"></IMG>|
+|<IMG src="images/layout.png" width="100%"></IMG>|<IMG src="images/setting.png" width="100%"></IMG>|
 
-- Smart Traffic Camera Surveillance page (double click any of the cameras to switch to camera surveillance page, input the sensor id or set sensor=* for all, drag video into the main window)
+### Recording UI
+
+Double click any of the sensors to go to the recording page to review the sensor recordings. At the search box, type in the sensor id or simply `sensor=*` to show all sensor recordings. The list of available recordings is shown at the right. Drag any recording onto the video panel to playback the recording.   
 
 [[images/traffic/smart_traffic2.png]]
 
-- Smart Traffic VA analysis page (click the zoom-in icon [[images/zoom-in.png]] and drag video into the main window to enter the VA analysis page, click the zoom-out icon [[images/zoom-out.png]] to get back to camera surveillance page)
+Click the [[images/zoom-in.png]] icon and drag a recording to the video panel to show the recordings with detailed analytics annotations. Click the [[images/zoom-out.png]] icon to go back to the recording page.  
 
 [[images/traffic/smart_traffic3.png]]
+
+### See Also:
+
+- [Customize Sensors](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/sensor/README.md)    
+- [Customize Map](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/doc/extend.md)   
+- [GStreamer Video Analytics Plugins](https://github.com/opencv/gst-video-analytics/wiki/Getting-Started-Guide-%5BR3.1%202019%5D)     
+- [Object Detection Model](https://docs.openvinotoolkit.org/2019_R1/_person_vehicle_bike_detection_crossroad_0078_description_person_vehicle_bike_detection_crossroad_0078.html)    
+- [Intel OpenVINO Pre-trained Models](https://docs.openvinotoolkit.org/2019_R1/_docs_Pre_Trained_Models.html)  
