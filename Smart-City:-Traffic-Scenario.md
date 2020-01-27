@@ -24,7 +24,7 @@ make
 
 ### Map UI
 
-The sample shows a map centered around the office location(s) and the sensors. You can move around the map to zoom in to specific sensor location. The line between a sensor and the office shows the data rate and the connection status: a **black** line means the sensor is not connected, <font color="green">**green**</font> connected, and <font color="red">**red**</font> disconnected. 
+The sample shows a map centered around the office location(s) and the sensors. You can move around the map to zoom in to specific sensor location. The line between a sensor and the office shows the data rate and the connection status: a **black** line means the sensor is not connected, **green** connected, and **red** disconnected. 
 
 Hover the the sensor icon to show the sensor information, and click on it to show the sensor recordings (the most recent few seconds.) You can click on the video to review the detailed sensor recordings. Above the sensor there is the statistics icon, where you can click to reveal the traffic statistics chart. 
 
@@ -36,7 +36,7 @@ Click the [[images/layout.png]] icon  to configure the sample layout, and the [[
 
 ### Recording UI
 
-Double click any of the sensors to go to the recording page to review the sensor recordings. At the search box, type in the sensor id or simply `sensor=*` to show all sensor recordings. The list of available recordings is shown at the right. Drag any recording onto the video panel to playback the recording.   
+Double click any of the sensors to go to the recording page to review the sensor recordings. At the search box, type the sensor id to search for recordings of a specific sensor, or simply type `sensor=*` to show all sensor recordings. The list of available recordings is shown at the right. Drag any recording onto the video panel to playback the recording.   
 
 [[images/traffic/smart_traffic2.png]]
 
