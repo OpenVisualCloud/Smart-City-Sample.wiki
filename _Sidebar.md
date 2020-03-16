@@ -1,5 +1,5 @@
 ### Introduction
-- [Database Search](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/doc/search.md) 
+- [Design](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/doc/search.md) 
 - [Traffic Scenario](https://github.com/OpenVisualCloud/Smart-City-Sample/wiki/Smart-City:-Traffic-Scenario) 
 - [Stadium Scenario](https://github.com/OpenVisualCloud/Smart-City-Sample/wiki/Smart-City:-Stadium-Scenario) 
 
