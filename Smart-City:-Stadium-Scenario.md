@@ -4,8 +4,8 @@ The smart stadium scenario focuses on different counting techniques, including e
 ### Use Case Configuration
 Please refer to [`CMake Options`](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/doc/cmake.md) for detailed instructions on how to set up each use case. Please refer to [`Customize Sensors`](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/sensor/README.md) and [`Customize Map`](https://github.com/OpenVisualCloud/Smart-City-Sample/blob/master/doc/extend.md) on how to customize map, camera, seating zone configuration.
 
-### People Counting
-People counting calculates how many people pass through the entrance in the past 5 secs. 
+### Entrance People Counting
+Entrance people counting calculates how many people pass through the entrance in the past 5 secs. 
 - [`gvadetect`](https://github.com/opencv/gst-video-analytics/wiki/gvadetect) plus [`person-vehicle-bike-detection-crossroad-0078`](https://docs.openvinotoolkit.org/2019_R1/_person_vehicle_bike_detection_crossroad_0078_description_person_vehicle_bike_detection_crossroad_0078.html) are used as the first step to detect people in the frame as bounding box;
 - [`gvaclassify`](https://github.com/opencv/gst-video-analytics/wiki/gvaclassify) plus [`person-reidentification-retail-0079`](https://docs.openvinotoolkit.org/2018_R5/_docs_Retail_object_reidentification_pedestrian_rmnet_based_0079_caffe_desc_person_reidentification_retail_0079.html) are used to extract people's feature for next step usage;
 - gvapython plus custom transform do the post processing for people counting with a sliding-window algorithm: the feature vector are saved in a pool with timestamp attached to each person. For each new frame, we compare the recently detected people with the people in the pool. If the person's feature is saved before, we just update his timestamp; otherwise, we push the new people's feature into the pool. At the end of each frame update, we loop around the pool, anyone disappears for more than 5 sec, we remove him out of the pool to keep the size small. 
@@ -31,8 +31,8 @@ cmake -DPLATFORM=Xeon -DSCENARIO=stadium -DNOFFICES=1 -DNCAMERAS=0,8,0 -DNANALYT
 
 [[images/stadium/smtc_crowd_counting.png]] 
 
-### Queue Counting
-Queue counting calculates how many people are in the restaurant, meeting room, phone booth or elevator etc. 
+### Service-Point Queue Counting
+Service point queue counting calculates how many people are in the restaurant, meeting room, phone booth or elevator etc. 
 - [`gvadetect`](https://github.com/opencv/gst-video-analytics/wiki/gvadetect) plus [`person-detection-retail-0013`](https://docs.openvinotoolkit.org/2018_R5/_docs_Retail_object_detection_pedestrian_rmnet_ssd_0013_caffe_desc_person_detection_retail_0013.html) are used to detect people in the frame as bounding box;
 - It shares the same object-detection docker image with [`ad-insertion sample app`](https://github.com/OpenVisualCloud/Ad-Insertion-Sample). In the docker image, the two use cases share the same VA pipeline with different IR models. (Ad-insertion uses [`gvadetect`](https://github.com/opencv/gst-video-analytics/wiki/gvadetect) plus [`person-vehicle-bike-detection-crossroad-0078`](https://docs.openvinotoolkit.org/2019_R1/_person_vehicle_bike_detection_crossroad_0078_description_person_vehicle_bike_detection_crossroad_0078.html))
  
