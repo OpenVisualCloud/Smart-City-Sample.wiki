@@ -53,10 +53,10 @@ cmake -DPLATFORM=Xeon -DSCENARIO=stadium -DNOFFICES=1 -DNCAMERAS=2,2,2 -DNANALYT
 
 [[images/stadium/smart_stadium1.png]]
 
-- Smart Stadium Camera Surveillance page (double click any of the cameras to switch to camera surveillance page, input the sensor id or set sensor=* for all, drag video into the main window)
+- The recording page (double click any of the cameras to switch to the recording page, input the sensor id or set sensor=* for all, drag video into the main window)
 
 [[images/stadium/smart_stadium2.png]]
 
-- Smart Stadium VA analysis page (click the zoom-in icon [[images/zoom-in.png]] and drag video into the main window to enter the VA analysis page, click the zoom-out icon [[images/zoom-out.png]] to get back to camera surveillance page)
+- The analysis page (click the zoom-in icon [[images/zoom-in.png]] and drag video into the main window to enter the VA analysis page, click the zoom-out icon [[images/zoom-out.png]] to get back to the recording page)
 
 [[images/stadium/smart_stadium3.png]]
