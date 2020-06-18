@@ -1,5 +1,5 @@
 ### Introduction
-- [Sample Design](../Sample-Design.md) 
+- [Sample Design](wiki/Sample-Design.md) 
 - [Traffic Scenario](https://github.com/OpenVisualCloud/Smart-City-Sample/wiki/Smart-City:-Traffic-Scenario) 
 - [Stadium Scenario](https://github.com/OpenVisualCloud/Smart-City-Sample/wiki/Smart-City:-Stadium-Scenario) 
 
