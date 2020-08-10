@@ -15,7 +15,6 @@
 ### Tutorial
 - [Running Smart City on Windows* Laptop](https://github.com/OpenVisualCloud/Smart-City-Sample/wiki/Tutorial:-Running-Smart-City-on-a-Windows*-Laptop)
 - [Running Smart City on Public Cloud](https://github.com/OpenVisualCloud/Smart-City-Sample/wiki/Tutorial:-Running-Smart-City-on-Public-Cloud)
-- [Running Smart City with OpenNESS](https://github.com/open-ness/specs/blob/master/doc/applications-onboard/network-edge-applications-onboarding.md#onboarding-smart-city-sample-application)
 
 ### BKM
 - [NGINX, Redirect, and DNS Resolver, under Docker Swarm and Kubernetes](https://github.com/OpenVisualCloud/Smart-City-Sample/wiki/BKM:-NGINX,-Redirect,-and-DNS-Resolver,-under-Docker-Swarm-and-Kubernetes)
