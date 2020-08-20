@@ -2,7 +2,7 @@
 
 The sample can scale to multiple regional offices in a distributed design. Each regional office manages an array of sensors. The sensor information is processed locally for low-latency responses, and then aggregated to the cloud central office for summary and presentation. Each office has local storage for recording sensor data, and also uploads a subset of the recordings to the central office for permanent archival or post-processing.  
 
-<IMG src="images/distributed-design.png" height="450px">
+<IMG src="images/distributed-design.png" height="350px">
 
 ### Office Design
 
